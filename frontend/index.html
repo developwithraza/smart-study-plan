@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary SEO -->
+    <title>StudyPlan – Bihar Board Smart Study Planner for Class 10, 11 & 12</title>
+    <meta name="description" content="StudyPlan helps Bihar Board students (Class 10, 11 & 12) create smart weekly study plans, track sessions with a timer, and analyze performance by subject. Free study planner." />
+    <meta name="keywords" content="Bihar Board study planner, Class 12 study plan, Class 11 study schedule, Class 10 board exam, study timer, smart study app, Physics Chemistry Maths Biology Hindi English" />
+    <meta name="author" content="Amir WebDev" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://studyplan.amirwebdev.com/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://studyplan.amirwebdev.com/" />
+    <meta property="og:title" content="StudyPlan – Bihar Board Smart Study Planner" />
+    <meta property="og:description" content="Create personalized weekly study plans for Bihar Board Class 10, 11 & 12. Track sessions, analyze performance, and ace your exams." />
+    <meta property="og:image" content="https://studyplan.amirwebdev.com/og-image.png" />
+    <meta property="og:site_name" content="StudyPlan by Amir WebDev" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="StudyPlan – Bihar Board Smart Study Planner" />
+    <meta name="twitter:description" content="Smart study planner for Bihar Board Class 10, 11 & 12 students. Auto-generate weekly plans based on your subjects and study hours." />
+    <meta name="twitter:image" content="https://studyplan.amirwebdev.com/og-image.png" />
+    <meta name="twitter:creator" content="@amirwebdev" />
+
+    <!-- Theme -->
+    <meta name="theme-color" content="#4f46e5" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Mobile / PWA -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="StudyPlan" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Apply theme before React loads to prevent flash -->
+    <script>
+      (function() {
+        try {
+          var theme = localStorage.getItem('theme')
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          if (theme === 'dark' || (!theme && prefersDark)) {
+            document.documentElement.classList.add('dark')
+          }
+        } catch(e) {}
+      })()
+    </script>
+
+    <!-- Structured Data: WebApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "StudyPlan",
+      "description": "Smart study planner for Bihar Board Class 10, 11 and 12 students. Auto-generates weekly plans, tracks study sessions with a timer, and shows analytics.",
+      "url": "https://studyplan.amirwebdev.com/",
+      "applicationCategory": "EducationApplication",
+      "operatingSystem": "All",
+      "inLanguage": "en-IN",
+      "author": {
+        "@type": "Person",
+        "name": "Amir WebDev",
+        "url": "https://amirwebdev.com"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
