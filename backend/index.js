@@ -1,14 +1,14 @@
 require('dotenv').config()
 
-const express  = require('express')
+const express = require('express')
 const mongoose = require('mongoose')
-const cors     = require('cors')
-const helmet   = require('helmet')
+const cors = require('cors')
+const helmet = require('helmet')
 
 const app = express()
 
 app.use(helmet())
-app.use(cors({ origin: process.env.CLIENT_URL || '*', credentials: true }))
+app.use(cors({ origin: true, credentials: true }))
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 
@@ -21,10 +21,10 @@ mongoose
 // ── Routes ────────────────────────────────────────────────────────────────────
 app.get('/', (req, res) => res.json({ success: true, message: 'API running' }))
 
-app.use('/api/auth',      require('./routes/auth'))
-app.use('/api/user',      require('./routes/user'))
-app.use('/api/plans',     require('./routes/plans'))
-app.use('/api/sessions',  require('./routes/sessions'))
+app.use('/api/auth', require('./routes/auth'))
+app.use('/api/user', require('./routes/user'))
+app.use('/api/plans', require('./routes/plans'))
+app.use('/api/sessions', require('./routes/sessions'))
 app.use('/api/analytics', require('./routes/analytics'))
 
 // ── 404 ───────────────────────────────────────────────────────────────────────
