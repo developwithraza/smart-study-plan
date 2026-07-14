@@ -21,6 +21,7 @@ export function PlanProvider({ children }) {
 
   // Refresh plan
   const refresh = useCallback(() => {
+    if (!localStorage.getItem('token')) { setLoading(false); return }
     getActivePlan()
       .then(({ data }) => setPlan(data))
       .catch(() => {})
