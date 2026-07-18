@@ -4,12 +4,14 @@ import toast from 'react-hot-toast'
 import { motion } from 'framer-motion'
 import { login } from '../api/api'
 import { useAuth } from '../context/AuthContext'
+import { useTheme } from '../context/ThemeContext'
 import SEO from '../components/SEO'
 
 export default function Login() {
   const [form, setForm] = useState({ email: '', password: '' })
   const [loading, setLoading] = useState(false)
   const { storeLogin } = useAuth()
+  const { dark } = useTheme()
   const navigate = useNavigate()
 
   const handle = e => setForm({ ...form, [e.target.name]: e.target.value })
@@ -45,8 +47,11 @@ export default function Login() {
           transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
           className="text-center mb-8"
         >
-          <div className="text-5xl mb-2">📚</div>
-          <h1 className="text-2xl font-bold text-gray-800 dark:text-white">Smart Study Plan</h1>
+          <img
+            src={dark ? '/dark-logo-bg.png' : '/light-logo-bg.png'}
+            alt="Smart Study"
+            className="h-14 w-auto rounded-xl object-contain mx-auto mb-2"
+          />
           <p className="text-gray-500 dark:text-gray-400 text-sm">Class 12 Board Mission</p>
         </motion.div>
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import { useTheme } from '../context/ThemeContext'
 
 const year = new Date().getFullYear()
 
@@ -32,6 +33,7 @@ function formatCount(n) {
 
 export default function Footer() {
   const [count, setCount] = useState(0)
+  const { dark } = useTheme()
 
   useEffect(() => {
     setCount(getVisitorCount())
@@ -43,16 +45,16 @@ export default function Footer() {
       role="contentinfo"
       aria-label="Site footer"
     >
-      <div className="max-w-6xl mx-auto px-4 py-6">
+      <div className=" mx-auto px-8 py-6">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
 
           {/* Brand */}
           <div className="flex items-center gap-2">
-            <span className="text-xl" aria-hidden="true">📚</span>
-            <div>
-              <p className="font-bold text-gray-800 dark:text-white text-sm leading-tight">StudyPlan</p>
-              <p className="text-xs text-gray-400 dark:text-gray-500">Bihar Board Smart Study Planner</p>
-            </div>
+            <img
+              src={dark ? '/light-logo-bg.png' : '/dark-logo-bg.png'}
+              alt="Smart Study"
+              className="h-8 w-auto rounded-lg object-contain"
+            />
           </div>
 
           {/* Nav links */}

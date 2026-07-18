@@ -11,7 +11,7 @@ api.interceptors.request.use(cfg => {
 api.interceptors.response.use(r => r, err => {
   const url = err.config?.url || ''
   const is401 = err.response?.status === 401
-  const isAuthRoute = url.includes('/auth/login') || url.includes('/auth/register')
+  const isAuthRoute = url.includes('/auth/login') || url.includes('/auth/register') || url.includes('/contact') || url.includes('/suggestion')
   if (is401 && !isAuthRoute) { localStorage.clear(); window.location.href = '/login' }
   return Promise.reject(err)
 })
@@ -37,3 +37,7 @@ export const deleteSession = (id)     => api.delete(`/sessions/${id}`)
 
 // Analytics
 export const getAnalytics = () => api.get('/analytics/summary')
+
+// Landing
+export const submitContact    = (d) => api.post('/contact', d)
+export const submitSuggestion = (d) => api.post('/suggestion', d)

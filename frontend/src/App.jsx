@@ -8,11 +8,14 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import Home from './pages/Home'
 import Dashboard from './pages/Dashboard'
 import Planner from './pages/Planner'
 import Timer from './pages/Timer'
 import Analytics from './pages/Analytics'
 import Settings from './pages/Settings'
+import PrivacyPolicy from './pages/PrivacyPolicy'
+import TermsAndConditions from './pages/TermsAndConditions'
 
 function Layout({ children }) {
   return (
@@ -32,6 +35,7 @@ export default function App() {
           <PlanProvider>
             <Toaster position="top-right" toastOptions={{ duration: 3000 }} />
             <Routes>
+              <Route path="/"         element={<Home />} />
               <Route path="/login"    element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/dashboard" element={<ProtectedRoute><Layout><Dashboard /></Layout></ProtectedRoute>} />
@@ -39,7 +43,9 @@ export default function App() {
               <Route path="/timer"     element={<ProtectedRoute><Layout><Timer /></Layout></ProtectedRoute>} />
               <Route path="/analytics" element={<ProtectedRoute><Layout><Analytics /></Layout></ProtectedRoute>} />
               <Route path="/settings"  element={<ProtectedRoute><Layout><Settings /></Layout></ProtectedRoute>} />
-              <Route path="*"          element={<Navigate to="/dashboard" replace />} />
+              <Route path="/privacy-policy"      element={<PrivacyPolicy />} />
+              <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+              <Route path="*"          element={<Navigate to="/" replace />} />
             </Routes>
           </PlanProvider>
         </BrowserRouter>

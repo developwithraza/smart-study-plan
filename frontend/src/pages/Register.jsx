@@ -4,6 +4,7 @@ import toast from 'react-hot-toast'
 import { motion, AnimatePresence } from 'framer-motion'
 import { register } from '../api/api'
 import { useAuth } from '../context/AuthContext'
+import { useTheme } from '../context/ThemeContext'
 import SEO from '../components/SEO'
 
 // Bihar Board subjects per class
@@ -50,6 +51,7 @@ export default function Register() {
   const [step, setStep]     = useState(1)
   const [loading, setLoad]  = useState(false)
   const { storeLogin }      = useAuth()
+  const { dark }            = useTheme()
   const navigate            = useNavigate()
 
   const [form, setForm] = useState({
@@ -134,8 +136,11 @@ export default function Register() {
       >
         {/* Header */}
         <div className="text-center mb-6">
-          <div className="text-4xl mb-1">📚</div>
-          <h1 className="text-xl font-bold text-gray-800 dark:text-white">Create Your Study Profile</h1>
+          <img
+            src={dark ? '/dark-logo-bg.png' : '/light-logo-bg.png'}
+            alt="Smart Study"
+            className="h-12 w-auto rounded-xl object-contain mx-auto mb-1"
+          />
           <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">Bihar Board Study Planner</p>
           {/* Step dots */}
           <div className="flex justify-center gap-2 mt-3">

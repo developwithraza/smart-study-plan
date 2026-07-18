@@ -29,8 +29,14 @@ export default function Navbar() {
       className="bg-indigo-700 dark:bg-gray-900 text-white shadow-lg border-b border-indigo-800 dark:border-gray-800 transition-colors duration-200"
       role="navigation" aria-label="Main navigation"
     >
-      <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-        <Link to="/dashboard" className="text-xl font-bold tracking-tight flex-shrink-0">📚 StudyPlan</Link>
+      <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <Link to="/dashboard" className="flex-shrink-0">
+          <img
+            src={dark ? '/dark-logo-bg.png' : '/light-logo-bg.png'}
+            alt="Smart Study"
+            className="h-9 w-auto rounded-xl object-contain"
+          />
+        </Link>
 
         {/* Desktop nav */}
         <div className="hidden md:flex gap-1 flex-1 justify-center">
