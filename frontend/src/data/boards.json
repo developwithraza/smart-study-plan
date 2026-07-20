@@ -1,0 +1,117 @@
+{
+  "boards": [
+    {
+      "id": "cbse",
+      "name": "CBSE",
+      "type": "Central",
+      "classes": [
+        { "class": "6",  "subjects": ["English","Hindi","Mathematics","Science","Social Science","Computer"] },
+        { "class": "7",  "subjects": ["English","Hindi","Mathematics","Science","Social Science","Sanskrit"] },
+        { "class": "8",  "subjects": ["English","Hindi","Mathematics","Science","Social Science","Sanskrit"] },
+        { "class": "9",  "subjects": ["English","Hindi","Mathematics","Science","Social Science","Information Technology"] },
+        { "class": "10", "subjects": ["Mathematics","Science","English","Hindi","Social Science","Information Technology"] },
+        {
+          "class": "11",
+          "streams": [
+            { "name": "Science",  "subjects": ["Physics","Chemistry","Mathematics","Biology","English","Computer Science"] },
+            { "name": "Commerce", "subjects": ["Accountancy","Business Studies","Economics","English","Mathematics"] },
+            { "name": "Arts",     "subjects": ["History","Political Science","Geography","Economics","English","Hindi"] }
+          ]
+        },
+        {
+          "class": "12",
+          "streams": [
+            { "name": "Science",  "subjects": ["Physics","Chemistry","Mathematics","Biology","English","Computer Science"] },
+            { "name": "Commerce", "subjects": ["Accountancy","Business Studies","Economics","English","Mathematics"] },
+            { "name": "Arts",     "subjects": ["History","Political Science","Geography","Economics","English"] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bseb",
+      "name": "Bihar Board",
+      "type": "State",
+      "classes": [
+        { "class": "9",  "subjects": ["Hindi","English","Mathematics","Science","Social Science","Sanskrit"] },
+        { "class": "10", "subjects": ["Hindi","English","Mathematics","Science","Social Science","Sanskrit"] },
+        {
+          "class": "11",
+          "streams": [
+            { "name": "Science",  "subjects": ["Physics","Chemistry","Mathematics","Biology","English","Hindi"] },
+            { "name": "Commerce", "subjects": ["Accountancy","Business Studies","Economics","English","Hindi"] },
+            { "name": "Arts",     "subjects": ["History","Political Science","Geography","English","Hindi","Urdu"] }
+          ]
+        },
+        {
+          "class": "12",
+          "streams": [
+            { "name": "Science",  "subjects": ["Physics","Chemistry","Mathematics","Biology","English","Hindi"] },
+            { "name": "Commerce", "subjects": ["Accountancy","Business Studies","Economics","English","Hindi"] },
+            { "name": "Arts",     "subjects": ["History","Political Science","Geography","English","Hindi","Urdu"] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "up",
+      "name": "UP Board",
+      "type": "State",
+      "classes": [
+        { "class": "9",  "subjects": ["Hindi","English","Mathematics","Science","Social Science","Sanskrit"] },
+        { "class": "10", "subjects": ["Hindi","English","Mathematics","Science","Social Science","Sanskrit"] },
+        {
+          "class": "11",
+          "streams": [
+            { "name": "Science",  "subjects": ["Physics","Chemistry","Mathematics","Biology","English","Hindi"] },
+            { "name": "Commerce", "subjects": ["Accountancy","Business Studies","Economics","English","Hindi"] },
+            { "name": "Arts",     "subjects": ["History","Political Science","Geography","English","Hindi"] }
+          ]
+        },
+        {
+          "class": "12",
+          "streams": [
+            { "name": "Science",  "subjects": ["Physics","Chemistry","Mathematics","Biology","English","Hindi"] },
+            { "name": "Commerce", "subjects": ["Accountancy","Business Studies","Economics","English","Hindi"] },
+            { "name": "Arts",     "subjects": ["History","Political Science","Geography","English","Hindi"] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "icse",
+      "name": "ICSE",
+      "type": "Central",
+      "classes": [
+        { "class": "9",  "subjects": ["English","Hindi","Mathematics","Physics","Chemistry","Biology","History & Civics","Geography","Computer Applications"] },
+        { "class": "10", "subjects": ["English","Hindi","Mathematics","Physics","Chemistry","Biology","History & Civics","Geography","Computer Applications"] },
+        {
+          "class": "11",
+          "streams": [
+            { "name": "Science",  "subjects": ["Physics","Chemistry","Mathematics","Biology","English","Computer Science"] },
+            { "name": "Commerce", "subjects": ["Accountancy","Business Studies","Economics","English","Mathematics"] }
+          ]
+        },
+        {
+          "class": "12",
+          "streams": [
+            { "name": "Science",  "subjects": ["Physics","Chemistry","Mathematics","Biology","English","Computer Science"] },
+            { "name": "Commerce", "subjects": ["Accountancy","Business Studies","Economics","English","Mathematics"] }
+          ]
+        }
+      ]
+    }
+  ],
+  "competitiveExams": [
+    { "id": "jee_main", "name": "JEE Main",     "subjects": ["Physics","Chemistry","Mathematics"] },
+    { "id": "jee_adv",  "name": "JEE Advanced", "subjects": ["Physics","Chemistry","Mathematics"] },
+    { "id": "neet",     "name": "NEET",          "subjects": ["Physics","Chemistry","Biology"] },
+    { "id": "cuet",     "name": "CUET UG",       "subjects": ["General Test","English","Mathematics","Physics","Chemistry","Biology","History","Political Science","Economics"] },
+    { "id": "upsc",     "name": "UPSC",          "subjects": ["History","Geography","Polity","Economics","Environment","Science & Technology","Current Affairs"] },
+    { "id": "ssc_cgl",  "name": "SSC CGL",       "subjects": ["Quantitative Aptitude","Reasoning","English","General Awareness"] },
+    { "id": "bank_po",  "name": "Bank PO",       "subjects": ["Reasoning","Quantitative Aptitude","English","General Awareness","Computer"] },
+    { "id": "railway",  "name": "Railway (RRB)", "subjects": ["Mathematics","Reasoning","General Science","General Awareness"] },
+    { "id": "nda",      "name": "NDA",           "subjects": ["Mathematics","General Ability","English","Physics","Chemistry","History","Geography"] },
+    { "id": "clat",     "name": "CLAT",          "subjects": ["English","Current Affairs","Legal Reasoning","Logical Reasoning","Quantitative Techniques"] }
+  ]
+}

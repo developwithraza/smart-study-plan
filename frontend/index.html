@@ -1,62 +1,69 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Primary SEO -->
-    <title>StudyPlan – Bihar Board Smart Study Planner for Class 10, 11 & 12</title>
-    <meta name="description" content="StudyPlan helps Bihar Board students (Class 10, 11 & 12) create smart weekly study plans, track sessions with a timer, and analyze performance by subject. Free study planner." />
-    <meta name="keywords" content="Bihar Board study planner, Class 12 study plan, Class 11 study schedule, Class 10 board exam, study timer, smart study app, Physics Chemistry Maths Biology Hindi English" />
-    <meta name="author" content="Amir WebDev" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://studyplan.amirwebdev.com/" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://studyplan.amirwebdev.com/" />
-    <meta property="og:title" content="StudyPlan – Bihar Board Smart Study Planner" />
-    <meta property="og:description" content="Create personalized weekly study plans for Bihar Board Class 10, 11 & 12. Track sessions, analyze performance, and ace your exams." />
-    <meta property="og:image" content="https://studyplan.amirwebdev.com/og-image.png" />
-    <meta property="og:site_name" content="StudyPlan by Amir WebDev" />
-    <meta property="og:locale" content="en_IN" />
+  <!-- Primary SEO -->
+  <title>Smart Study – AI Study Planner, Notes & Quiz Platform for Students</title>
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="StudyPlan – Bihar Board Smart Study Planner" />
-    <meta name="twitter:description" content="Smart study planner for Bihar Board Class 10, 11 & 12 students. Auto-generate weekly plans based on your subjects and study hours." />
-    <meta name="twitter:image" content="https://studyplan.amirwebdev.com/og-image.png" />
-    <meta name="twitter:creator" content="@amirwebdev" />
+  <meta name="description"
+    content="Smart Study is an AI-powered learning platform that helps students create personalized study plans, generate notes, practice quizzes, manage study schedules, and prepare for exams more effectively." />
 
-    <!-- Theme -->
-    <meta name="theme-color" content="#4f46e5" />
-    <meta name="color-scheme" content="light dark" />
+  <meta name="keywords"
+    content="Smart Study, AI study planner, AI learning platform, online study planner, quiz platform, exam preparation, study notes, AI notes generator, MCQ practice, study schedule, student learning app, Bihar Board, CBSE, Class 10, Class 11, Class 12" />
 
-    <!-- Mobile / PWA -->
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="StudyPlan" />
+  <meta name="author" content="Amir Ansari" />
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/fac.png" />
-    <link rel="apple-touch-icon" href="/fac.png" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
 
-    <!-- Apply theme before React loads to prevent flash -->
-    <script>
-      (function() {
-        try {
-          var theme = localStorage.getItem('theme')
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-          if (theme === 'dark' || (!theme && prefersDark)) {
-            document.documentElement.classList.add('dark')
-          }
-        } catch(e) {}
-      })()
-    </script>
+  <link rel="canonical" href="https://smartstudy.amir-ansari.in/" />
 
-    <!-- Structured Data: WebApplication -->
-    <script type="application/ld+json">
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Smart Study – AI Study Planner, Notes & Quiz Platform" />
+  <meta property="og:description"
+    content="Create AI-powered study plans, generate notes, practice quizzes, and track your learning progress with Smart Study." />
+  <meta property="og:url" content="https://smartstudy.amir-ansari.in/" />
+  <meta property="og:site_name" content="Smart Study" />
+  <meta property="og:image" content="https://smartstudy.amir-ansari.in/og-image.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Smart Study – AI Study Planner" />
+  <meta name="twitter:description"
+    content="AI-powered study planner, notes, quizzes, and exam preparation platform for students." />
+  <meta name="twitter:image" content="https://smartstudy.amir-ansari.in/og-image.png" />
+
+  
+  <!-- Theme -->
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="color-scheme" content="light dark" />
+
+  <!-- Mobile / PWA -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="StudyPlan" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/fac.png" />
+  <link rel="apple-touch-icon" href="/fac.png" />
+
+  <!-- Apply theme before React loads to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('theme')
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (theme === 'dark' || (!theme && prefersDark)) {
+          document.documentElement.classList.add('dark')
+        }
+      } catch (e) { }
+    })()
+  </script>
+
+  <!-- Structured Data: WebApplication -->
+  <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
@@ -82,9 +89,11 @@
       }
     }
     </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
 </html>

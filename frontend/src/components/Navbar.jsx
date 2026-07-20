@@ -26,7 +26,7 @@ export default function Navbar() {
 
   return (
     <nav
-      className="bg-indigo-700 dark:bg-gray-900 text-white shadow-lg border-b border-indigo-800 dark:border-gray-800 transition-colors duration-200"
+      className="bg-indigo-900 dark:bg-gray-900 text-white shadow-lg border-b border-indigo-800 dark:border-gray-800 transition-colors duration-200"
       role="navigation" aria-label="Main navigation"
     >
       <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">

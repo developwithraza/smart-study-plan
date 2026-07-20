@@ -41,7 +41,7 @@ export default function Footer() {
 
   return (
     <footer
-      className="mt-auto border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 transition-colors duration-200"
+      className="mt-auto bg-neutral-950 border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 transition-colors duration-200"
       role="contentinfo"
       aria-label="Site footer"
     >
