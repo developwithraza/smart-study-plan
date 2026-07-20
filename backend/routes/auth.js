@@ -7,7 +7,7 @@ const signToken = (id) =>
 
 // ─── POST /api/auth/register ────────────────────────────────────────────────
 router.post('/register', async (req, res) => {
-  const { name, email, password, class: userClass, studyHoursPerDay, studyStartTime, studyEndTime, targetDate, targetExam, subjects } = req.body
+  const { name, email, password, class: userClass, board, stream, examType, studyHoursPerDay, studyStartTime, studyEndTime, targetDate, targetExam, subjects } = req.body
 
   if (!name || !email || !password) {
     return res.status(400).json({ success: false, message: 'Name, email and password are required' })
@@ -25,6 +25,9 @@ router.post('/register', async (req, res) => {
     email:            email.trim().toLowerCase(),
     password:         hashedPassword,
     class:            userClass || '12',
+    board:            board || 'Bihar Board',
+    stream:           stream || '',
+    examType:         examType || 'board',
     studyHoursPerDay: Number(studyHoursPerDay) || 6,
     studyStartTime:   studyStartTime || '08:00',
     studyEndTime:     studyEndTime   || '14:00',
@@ -51,6 +54,9 @@ router.post('/register', async (req, res) => {
       name:             user.name,
       email:            user.email,
       class:            user.class,
+      board:            user.board,
+      stream:           user.stream,
+      examType:         user.examType,
       studyHoursPerDay: user.studyHoursPerDay,
       studyStartTime:   user.studyStartTime,
       studyEndTime:     user.studyEndTime,
@@ -89,6 +95,9 @@ router.post('/login', async (req, res) => {
       name:             user.name,
       email:            user.email,
       class:            user.class,
+      board:            user.board,
+      stream:           user.stream,
+      examType:         user.examType,
       studyHoursPerDay: user.studyHoursPerDay,
       studyStartTime:   user.studyStartTime,
       studyEndTime:     user.studyEndTime,
