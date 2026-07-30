@@ -368,6 +368,7 @@ export default function Home() {
         title="Smart Study – Learn Smarter, Achieve More"
         description="Personalized study plans for Bihar Board, JEE, NEET & UPSC. Track progress, manage time, and ace your exams with Smart Study."
         keywords="smart study, Bihar Board, study planner, JEE, NEET, UPSC, study app"
+        canonical="https://razasmartstudy.in/"
       />
 
       <LandingNavbar />

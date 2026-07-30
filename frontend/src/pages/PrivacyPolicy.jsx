@@ -105,6 +105,7 @@ export default function PrivacyPolicy() {
       <SEO
         title="Privacy Policy – Smart Study"
         description="Learn how Smart Study collects, uses, and protects your personal data."
+        canonical="https://razasmartstudy.in/privacy-policy"
       />
       <LandingNavbar />
 

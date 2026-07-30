@@ -1,13 +1,11 @@
 import { useEffect } from 'react'
 
-const BASE = 'StudyPlan – Bihar Board'
+const BASE = 'Smart Study'
 
-export default function SEO({ title, description, keywords }) {
+export default function SEO({ title, description, keywords, canonical }) {
   useEffect(() => {
-    // Title
-    document.title = title ? `${title} | ${BASE}` : `${BASE} Smart Study Planner`
+    document.title = title ? `${title}` : `${BASE} – Study Planner`
 
-    // Description
     const setMeta = (name, content, prop = false) => {
       const sel = prop ? `meta[property="${name}"]` : `meta[name="${name}"]`
       let el = document.querySelector(sel)
@@ -25,11 +23,22 @@ export default function SEO({ title, description, keywords }) {
       setMeta('twitter:description', description)
     }
     if (title) {
-      setMeta('og:title', `${title} | ${BASE}`, true)
-      setMeta('twitter:title', `${title} | ${BASE}`)
+      setMeta('og:title', title, true)
+      setMeta('twitter:title', title)
     }
     if (keywords) setMeta('keywords', keywords)
-  }, [title, description, keywords])
+
+    // Update canonical link
+    const url = canonical || window.location.href
+    let link = document.querySelector('link[rel="canonical"]')
+    if (!link) {
+      link = document.createElement('link')
+      link.setAttribute('rel', 'canonical')
+      document.head.appendChild(link)
+    }
+    link.setAttribute('href', url)
+    setMeta('og:url', url, true)
+  }, [title, description, keywords, canonical])
 
   return null
 }

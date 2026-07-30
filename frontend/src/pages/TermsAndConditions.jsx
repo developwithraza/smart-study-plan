@@ -121,6 +121,7 @@ export default function TermsAndConditions() {
       <SEO
         title="Terms & Conditions – Smart Study"
         description="Read the Terms and Conditions for using the Smart Study platform and Android app."
+        canonical="https://razasmartstudy.in/terms-and-conditions"
       />
       <LandingNavbar />
 
