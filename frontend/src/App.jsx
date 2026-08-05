@@ -16,6 +16,7 @@ import Analytics from './pages/Analytics'
 import Settings from './pages/Settings'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsAndConditions from './pages/TermsAndConditions'
+import Contact from './pages/Contact'
 
 function Layout({ children }) {
   return (
@@ -45,6 +46,7 @@ export default function App() {
               <Route path="/settings"  element={<ProtectedRoute><Layout><Settings /></Layout></ProtectedRoute>} />
               <Route path="/privacy-policy"      element={<PrivacyPolicy />} />
               <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+              <Route path="/contact"              element={<Contact />} />
               <Route path="*"          element={<Navigate to="/" replace />} />
             </Routes>
           </PlanProvider>

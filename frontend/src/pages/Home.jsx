@@ -140,9 +140,9 @@ const steps = [
 
 // ── 7. Stats ─────────────────────────────────────────────────────────────────
 const stats = [
-  { icon: '👨‍🎓', value: '10,000+', label: 'Students' },
+  { icon: '👨‍🎓', value: '100+', label: 'Students' },
   { icon: '✅', value: '500+', label: 'Total Sessions Done' },
-  { icon: '📅', value: '5,000+', label: 'Total Plans Created' },
+  { icon: '📅', value: '300+', label: 'Total Plans Created' },
 ]
 
 // ── 8. Testimonials ──────────────────────────────────────────────────────────
@@ -212,7 +212,7 @@ function Contact() {
         {/* Info */}
         <div className="space-y-5">
           {[
-            { icon: '📧', label: 'Email', value: 'devlopwithr@gamil.com' },
+            { icon: '📧', label: 'Email', value: 'devlopwithr@gmail.com' },
             { icon: '📞', label: 'Phone', value: '+91 6200820423' },
             { icon: '💬', label: 'WhatsApp', value: '+91 6200820423', href: 'https://wa.me/916200820423' },
             { icon: '📍', label: 'Address', value: 'darbhanga, Bihar, India' },
@@ -326,6 +326,7 @@ function LandingFooter() {
             <ul className="space-y-1 text-sm">
               <li><a href="/privacy-policy" className="hover:text-indigo-400 transition">Privacy Policy</a></li>
               <li><a href="/terms-and-conditions" className="hover:text-indigo-400 transition">Terms & Conditions</a></li>
+              <li><a href="/contact" className="hover:text-indigo-400 transition">Contact us</a></li>
             </ul>
           </div>
 
@@ -492,10 +493,6 @@ export default function Home() {
 
       {/* 9. FAQ */}
       <FAQ />
-
-      {/* 10. Contact */}
-      <Contact />
-
       {/* Suggestion Form */}
       <SuggestionForm />
 

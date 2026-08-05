@@ -18,6 +18,8 @@ export default function LandingNavbar() {
         </Link>
 
         <div className="flex items-center gap-2">
+          {/* Contact link */}
+         
           {/* Theme toggle */}
           <button
             onClick={toggle}
