@@ -145,12 +145,199 @@ const stats = [
   { icon: '📅', value: '300+', label: 'Total Plans Created' },
 ]
 
+// ── About / Project ──────────────────────────────────────────────────────────
+function AboutProject() {
+  return (
+    <Section id="about" className="bg-white dark:bg-gray-950">
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center mb-12">
+          <span className="text-4xl">🎓</span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-800 dark:text-white mt-3">About Smart Study</h2>
+          <p className="text-gray-500 dark:text-gray-400 mt-3 max-w-2xl mx-auto text-base">
+            A free, intelligent study planning platform built for every Indian student — from Class 10 to UPSC.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-10 items-center mb-14">
+          <motion.div variants={fadeUp} className="rounded-2xl overflow-hidden shadow-xl">
+            <img
+              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&auto=format&fit=crop"
+              alt="Students studying on laptop"
+              className="w-full h-72 sm:h-80 object-cover"
+              loading="lazy"
+            />
+          </motion.div>
+          <motion.div variants={fadeUp} className="space-y-4 text-gray-600 dark:text-gray-300 text-base leading-relaxed">
+            <h3 className="text-2xl font-bold text-gray-800 dark:text-white">What is Smart Study?</h3>
+            <p>
+              Smart Study is a free, generate  study plan management platform designed specifically for Indian students
+              preparing for Board exams, JEE, NEET, and UPSC. In a country where millions of students compete for limited
+              seats, having a structured, personalized study plan is no longer a luxury — it is a necessity.
+            </p>
+            <p>
+              We built Smart Study to bridge the gap between ambition and execution. Most students know what they need to
+              study, but they struggle with <em>when</em> to study, <em>how much</em> to study, and <em>how to stay
+              consistent</em> over months of preparation. Smart Study solves exactly that.
+            </p>
+            <p>
+              Whether you are a Class 10 student preparing for your first board exam or a UPSC aspirant juggling
+              multiple subjects across years, Smart Study adapts to your schedule, your pace, and your goals.
+            </p>
+          </motion.div>
+        </div>
+
+       
+
+        <div className="grid md:grid-cols-2 gap-8 mb-10">
+          <motion.div variants={fadeUp} className="bg-white dark:bg-gray-800 border border-indigo-100 dark:border-gray-700 rounded-2xl p-7 shadow-sm">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="text-3xl">🎯</span>
+              <h3 className="text-xl font-bold text-gray-800 dark:text-white">Our Aim</h3>
+            </div>
+            <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-3">
+              Our aim is to democratize smart study habits for every Indian student, regardless of their background,
+              location, or financial situation. We believe that every student deserves access to the same quality of
+              planning tools that top rankers use — and we are committed to providing that for free.
+            </p>
+            <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-3">
+              We aim to reduce exam anxiety by replacing last-minute panic with consistent, well-structured daily
+              routines. By automating the planning process, we free up mental energy so students can focus entirely
+              on learning rather than worrying about what to study next.
+            </p>
+            <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+              Our aim extends beyond just academics — we want to build lifelong habits of discipline, time management,
+              and self-improvement in every student who uses Smart Study.
+            </p>
+          </motion.div>
+
+          <motion.div variants={fadeUp} className="bg-white dark:bg-gray-800 border border-green-100 dark:border-gray-700 rounded-2xl p-7 shadow-sm">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="text-3xl">🚀</span>
+              <h3 className="text-xl font-bold text-gray-800 dark:text-white">Our Goal</h3>
+            </div>
+            <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-3">
+              Our short-term goal is to help 10,000 students across India create and follow personalized study plans
+              that lead to measurable improvement in their exam scores. We track real outcomes — not just sign-ups —
+              because we care about actual student success.
+            </p>
+            <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-3">
+              Our long-term goal is to become India's most trusted free study planning platform, covering every major
+              competitive exam including JEE Advanced, NEET PG, UPSC Mains, and state-level board exams. We plan to
+              introduce AI-powered weak-area detection, peer study groups, and mentor connect features.
+            </p>
+            <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+              Ultimately, we want Smart Study to be the first app every Indian student opens in the morning and the
+              last one they check before sleeping — a trusted companion throughout their academic journey.
+            </p>
+          </motion.div>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-10 items-center">
+          <motion.div variants={fadeUp} className="space-y-4 text-gray-600 dark:text-gray-300 text-base leading-relaxed">
+            <h3 className="text-2xl font-bold text-gray-800 dark:text-white">Our Vision for Indian Education</h3>
+            <p>
+              India produces millions of graduates every year, yet a significant portion of students feel underprepared
+              for competitive exams. The problem is rarely intelligence — it is almost always a lack of structured
+              preparation. Smart Study is our answer to this systemic challenge.
+            </p>
+            <p>
+              We envision a future where every student in a small town in Bihar has the same planning advantage as a
+              student in a top coaching institute in Kota. Technology should be the great equalizer, and Smart Study
+              is our contribution to making that vision real.
+            </p>
+            <p>
+              We are committed to keeping Smart Study free forever for students. Our platform will always prioritize
+              student success over monetization. Because when our students succeed, we succeed.
+            </p>
+          </motion.div>
+          <motion.div variants={fadeUp} className="rounded-2xl overflow-hidden shadow-xl">
+            <img
+              src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&auto=format&fit=crop"
+              alt="Student focused on studies"
+              className="w-full h-72 sm:h-80 object-cover"
+              loading="lazy"
+            />
+          </motion.div>
+        </div>
+      </div>
+    </Section>
+  )
+}
+
+// ── How to Use ────────────────────────────────────────────────────────────────
+const howToUseSteps = [
+  {
+    step: '01',
+    title: 'Create Your Free Account',
+    desc: 'Visit the homepage and click "Start Learning Today" or "Register". Fill in your name, email, password, and select your class or exam (Class 10, 12, JEE, NEET, UPSC). Your account is ready in under 60 seconds — no credit card, no subscription required.',
+  },
+  {
+    step: '02',
+    title: 'Set Up Your Study Profile',
+    desc: 'After logging in, go to Settings and configure your daily study hours, preferred subjects, and your target exam date. Smart Study uses this information to generate a plan that fits your real schedule — not an ideal one.',
+  },
+  {
+    step: '03',
+    title: 'Generate Your Personalized Plan',
+    desc: 'Head to the Planner section and click "Generate Plan". The system instantly creates a week-by-week study timetable, distributing subjects based on their weightage, your weak areas, and the time remaining before your exam.',
+  },
+  {
+    step: '04',
+    title: 'Start a Focus Session with the Timer',
+    desc: 'Use the built-in Pomodoro-style Focus Timer to start a study session. Set your subject, start the timer, and study without distractions. The app tracks your session duration and marks it as complete when you finish.',
+  },
+  {
+    step: '05',
+    title: 'Track Your Progress Daily',
+    desc: 'Visit the Analytics section to see your daily, weekly, and subject-wise progress. Visual charts show you exactly how many hours you have studied, which subjects need more attention, and how your consistency is trending over time.',
+  },
+  {
+    step: '06',
+    title: 'Download the Mobile App',
+    desc: 'For studying on the go, download our Android app using the "Download App" button. The mobile app has all the same features — planner, timer, analytics — and works offline so you can study even without internet.',
+  },
+]
+
+function HowToUse() {
+  return (
+    <Section id="how-to-use" className="bg-indigo-50 dark:bg-gray-900">
+      <SectionTitle emoji="📖" title="How to Use Smart Study" sub="Get started in 6 simple steps and transform your study routine." />
+      <div className="max-w-4xl mx-auto space-y-5">
+        {howToUseSteps.map((s, i) => (
+          <motion.div key={i} variants={fadeUp}
+            className="flex gap-5 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+            <div className="flex-shrink-0 w-12 h-12 rounded-full bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shadow">
+              {s.step}
+            </div>
+            <div>
+              <h3 className="font-bold text-gray-800 dark:text-white mb-1">{s.title}</h3>
+              <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">{s.desc}</p>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+// ── User Avatar Placeholder ───────────────────────────────────────────────────
+function UserAvatar({ name }) {
+  const initials = name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase()
+  const palette = ['bg-indigo-500', 'bg-purple-500', 'bg-green-500', 'bg-pink-500', 'bg-orange-500']
+  const color = palette[name.charCodeAt(0) % palette.length]
+  return (
+    <div className={`w-10 h-10 rounded-full ${color} flex items-center justify-center text-white font-bold text-sm flex-shrink-0`}>
+      {initials}
+    </div>
+  )
+}
+
 // ── 8. Testimonials ──────────────────────────────────────────────────────────
 const testimonials = [
-  { name: 'Rahul Kumar', class: 'Class 12 – Bihar Board', text: 'Smart Study helped me score 92% in boards! The planner kept me consistent every single day.', avatar: '👦' },
-  { name: 'Priya Singh', class: 'NEET Aspirant', text: 'The subject-wise tracking showed me exactly where I was weak. Cleared NEET in first attempt!', avatar: '👧' },
-  { name: 'Amit Sharma', class: 'JEE Aspirant', text: 'Best free study planner I have used. The timer feature is a game changer for focus sessions.', avatar: '🧑' },
-  { name: 'Neha Gupta', class: 'Class 10 – Bihar Board', text: 'I used to waste hours. Now I follow my plan and finish everything on time. Highly recommend!', avatar: '👩' },
+  { name: 'Rahul Kumar', class: 'Class 12 – Bihar Board', text: 'Smart Study helped me score 92% in boards! The planner kept me consistent every single day.' },
+  { name: 'Priya Singh', class: 'NEET Aspirant', text: 'The subject-wise tracking showed me exactly where I was weak. Cleared NEET in first attempt!' },
+  { name: 'Amit Sharma', class: 'JEE Aspirant', text: 'Best free study planner I have used. The timer feature is a game changer for focus sessions.' },
+  { name: 'Neha Gupta', class: 'Class 10 – Bihar Board', text: 'I used to waste hours. Now I follow my plan and finish everything on time. Highly recommend!' },
 ]
 
 // ── 9. FAQ ───────────────────────────────────────────────────────────────────
@@ -377,6 +564,12 @@ export default function Home() {
       {/* 1. Hero */}
       <Hero />
 
+      {/* About / Project */}
+      <AboutProject />
+
+      {/* How to Use */}
+      <HowToUse />
+
       {/* 2. Features */}
       <Section id="features">
         <SectionTitle emoji="✨" title="Features" sub="Everything you need to study smarter and score higher." />
@@ -480,7 +673,7 @@ export default function Home() {
               className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
               <p className="text-gray-600 dark:text-gray-300 text-sm italic mb-4">"{t.text}"</p>
               <div className="flex items-center gap-3">
-                <span className="text-3xl">{t.avatar}</span>
+                <UserAvatar name={t.name} />
                 <div>
                   <p className="font-bold text-gray-800 dark:text-white text-sm">{t.name}</p>
                   <p className="text-xs text-indigo-500 dark:text-indigo-400">{t.class}</p>
