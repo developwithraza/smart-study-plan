@@ -104,7 +104,8 @@ export default function PrivacyPolicy() {
     <div className="bg-white dark:bg-gray-950 min-h-screen transition-colors duration-200">
       <SEO
         title="Privacy Policy – Smart Study"
-        description="Learn how Smart Study collects, uses, and protects your personal data."
+        description="Learn how Smart Study collects, uses, and protects your personal data. Read our full privacy policy for students using our study planner app."
+        keywords="privacy policy, Smart Study privacy, data protection, student data, study app privacy"
         canonical="https://razasmartstudy.in/privacy-policy"
       />
       <LandingNavbar />
