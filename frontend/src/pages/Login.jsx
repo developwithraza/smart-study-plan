@@ -34,6 +34,7 @@ export default function Login() {
         title="Login"
         description="Login to StudyPlan and access your personalized Bihar Board study plan, timer, and analytics."
         keywords="login, Bihar Board study app, student login, study planner login"
+        noindex
       />
       <motion.div
         initial={{ opacity: 0, y: 32 }}

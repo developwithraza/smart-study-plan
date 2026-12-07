@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useRef, useMemo, memo } from 'react'
 import toast from 'react-hot-toast'
 import { motion, AnimatePresence } from 'framer-motion'
 import confetti from 'canvas-confetti'
@@ -20,15 +20,97 @@ function fireConfetti() {
   fire(0.1,  { spread: 120, startVelocity: 45, colors: ['#ef4444','#f87171'] })
 }
 
-function timeToMins(t) {
-  if (!t) return 0
-  const [h, m] = t.split(':').map(Number)
-  return h * 60 + m
+const DEFAULT_SUBJECTS = ['Math', 'Physics', 'Biology', 'English', 'Hindi', 'Urdu']
+const EXTRA_INFO = { status: 'extra', plannedMin: 0, startTime: null, endTime: null }
+
+const modeGradient = {
+  idle:     'from-indigo-500 to-purple-600',
+  studying: 'from-green-500 to-emerald-600',
+  break:    'from-orange-400 to-amber-500',
+  paused:   'from-gray-400 to-gray-500',
 }
+const modeLabel = { idle: 'Ready to Study', studying: '▶ Studying', break: '☕ Break Time', paused: '⏸ Paused' }
+const inputCls  = "w-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+
+// Badge styling per status
+const statusBadge = {
+  active:    { pill: 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-400', label: '🟢 Now' },
+  upcoming:  { pill: 'bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400',    label: '⏰ Soon' },
+  missed:    { pill: 'bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-400',        label: '❌ Missed' },
+  completed: { pill: 'bg-gray-100 text-gray-400 dark:bg-gray-700 dark:text-gray-500',       label: '✅ Done' },
+  extra:     { pill: '', label: '' },
+}
+
+// Group today's slots by subject once, instead of re-filtering per subject on every render
+function buildSubjectInfo(todaySlots) {
+  const bySubject = new Map()
+  for (const s of todaySlots) {
+    if (!bySubject.has(s.subject)) bySubject.set(s.subject, [])
+    bySubject.get(s.subject).push(s)
+  }
+  const info = new Map()
+  for (const [name, slots] of bySubject) {
+    const isMissed    = slots.every(s => s.status === 'missed')
+    const isCompleted = slots.every(s => s.status === 'completed')
+    const isActive    = slots.some(s => s.status === 'active')
+    const isUpcoming  = slots.some(s => s.status === 'upcoming')
+    const plannedMin  = slots.reduce((a, s) => a + s.duration, 0)
+    const status      = isCompleted ? 'completed' : isMissed ? 'missed' : isActive ? 'active' : isUpcoming ? 'upcoming' : 'extra'
+    info.set(name, { status, plannedMin, startTime: slots[0].startTime, endTime: slots[slots.length - 1].endTime })
+  }
+  return info
+}
+
+// Memoized so it doesn't re-render on every 1-second timer tick
+const SubjectPicker = memo(function SubjectPicker({ names, infoMap, subject, hasStarted, onSelect }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {names.map(name => {
+        const inf     = infoMap.get(name) || EXTRA_INFO
+        const isMiss  = inf.status === 'missed'
+        const isDone  = inf.status === 'completed'
+        const isNow   = inf.status === 'active'
+        const badge   = statusBadge[inf.status]
+        const disabled = hasStarted || isMiss
+
+        return (
+          <motion.button key={name}
+            whileHover={!disabled ? { scale: 1.05 } : {}}
+            whileTap={!disabled ? { scale: 0.95 } : {}}
+            onClick={() => !disabled && onSelect(name)}
+            disabled={disabled}
+            title={isMiss ? `Missed: ${inf.startTime}–${inf.endTime} has passed` : undefined}
+            className={`relative px-4 py-1.5 rounded-full text-sm font-semibold border transition ${
+              subject === name
+                ? 'bg-indigo-600 text-white border-indigo-600'
+                : isMiss
+                  ? 'bg-red-50 dark:bg-red-900/20 text-red-400 dark:text-red-500 border-red-200 dark:border-red-800 cursor-not-allowed opacity-60'
+                  : isDone
+                    ? 'bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 border-gray-200 dark:border-gray-600 cursor-default opacity-70'
+                    : isNow
+                      ? 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 border-green-300 dark:border-green-700 hover:border-green-500'
+                      : 'bg-white dark:bg-gray-700 text-gray-600 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:border-indigo-400'
+            } disabled:cursor-not-allowed`}
+          >
+            {name}
+            {badge.label && inf.status !== 'extra' && (
+              <span className={`ml-1.5 text-[9px] px-1.5 py-0.5 rounded-full font-bold ${badge.pill}`}>
+                {badge.label}
+              </span>
+            )}
+            {isMiss && (
+              <span className="absolute -top-1.5 -right-1.5 w-3 h-3 bg-red-500 rounded-full border border-white dark:border-gray-800" />
+            )}
+          </motion.button>
+        )
+      })}
+    </div>
+  )
+})
 
 export default function Timer() {
   const { user }    = useAuth()
-  const { todaySlots, missedSubjects, activeSlot, nextSlot, refresh } = usePlan()
+  const { todaySlots, missedSubjects, activeSlot, refresh } = usePlan()
 
   const [subject, setSubject]   = useState('')
   const [score,   setScore]     = useState('')
@@ -38,31 +120,19 @@ export default function Timer() {
   const audioRef = useRef(null)
   const timer    = useStudyTimer()
 
-  // Fallback subjects from user profile
-  const userSubjects = user?.subjects?.length > 0
-    ? user.subjects.map(s => s.name)
-    : ['Math', 'Physics', 'Biology', 'English', 'Hindi', 'Urdu']
-
-  // Build subject list: today plan subjects (with status) + any user subjects not in plan
-  const planSubjectNames = [...new Set(todaySlots.map(s => s.subject))]
-  const extraSubjects    = userSubjects.filter(n => !planSubjectNames.includes(n))
-
-  // Per-subject info from plan
-  const subjectInfo = (name) => {
-    const slots  = todaySlots.filter(s => s.subject === name)
-    if (!slots.length) return { status: 'extra', plannedMin: 0, startTime: null, endTime: null }
-    const isMissed    = slots.every(s => s.status === 'missed')
-    const isCompleted = slots.every(s => s.status === 'completed')
-    const isActive    = slots.some(s => s.status === 'active')
-    const isUpcoming  = slots.some(s => s.status === 'upcoming')
-    const plannedMin  = slots.reduce((a, s) => a + s.duration, 0)
-    const startTime   = slots[0].startTime
-    const endTime     = slots[slots.length - 1].endTime
-    const status      = isCompleted ? 'completed' : isMissed ? 'missed' : isActive ? 'active' : isUpcoming ? 'upcoming' : 'extra'
-    return { status, plannedMin, startTime, endTime }
-  }
-
-  const allSubjectNames = [...planSubjectNames, ...extraSubjects]
+  // Today's plan subjects first, then any profile subjects not in the plan.
+  // Recomputed only when the plan or profile changes, not every timer tick.
+  const userSubjectsList = user?.subjects
+  const { infoMap, planSubjectNames, allSubjectNames } = useMemo(() => {
+    const userSubjects = userSubjectsList?.length > 0 ? userSubjectsList.map(s => s.name) : DEFAULT_SUBJECTS
+    const planNames    = [...new Set(todaySlots.map(s => s.subject))]
+    const planSet      = new Set(planNames)
+    return {
+      infoMap:          buildSubjectInfo(todaySlots),
+      planSubjectNames: planNames,
+      allSubjectNames:  [...planNames, ...userSubjects.filter(n => !planSet.has(n))],
+    }
+  }, [todaySlots, userSubjectsList])
 
   const isStopped  = timer.mode === 'idle' || timer.mode === 'paused'
   const isActive   = timer.mode === 'studying'
@@ -70,7 +140,7 @@ export default function Timer() {
   const isPaused   = timer.mode === 'paused'
   const hasStarted = timer.elapsed > 0 || timer.breakSecs > 0
 
-  const info       = subjectInfo(subject)
+  const info       = infoMap.get(subject) || EXTRA_INFO
   const plannedMin = info.plannedMin
   const meetsPlanned = plannedMin === 0 || timer.studyMin >= plannedMin
 
@@ -103,24 +173,6 @@ export default function Timer() {
       refresh() // update plan context so status refreshes
     } catch { toast.error('Failed to save session') }
     finally { setSaving(false) }
-  }
-
-  const modeGradient = {
-    idle:     'from-indigo-500 to-purple-600',
-    studying: 'from-green-500 to-emerald-600',
-    break:    'from-orange-400 to-amber-500',
-    paused:   'from-gray-400 to-gray-500',
-  }
-  const modeLabel = { idle: 'Ready to Study', studying: '▶ Studying', break: '☕ Break Time', paused: '⏸ Paused' }
-  const inputCls  = "w-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-
-  // Badge styling per status
-  const statusBadge = {
-    active:    { pill: 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-400', label: '🟢 Now' },
-    upcoming:  { pill: 'bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400',    label: '⏰ Soon' },
-    missed:    { pill: 'bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-400',        label: '❌ Missed' },
-    completed: { pill: 'bg-gray-100 text-gray-400 dark:bg-gray-700 dark:text-gray-500',       label: '✅ Done' },
-    extra:     { pill: '', label: '' },
   }
 
   return (
@@ -198,47 +250,13 @@ export default function Timer() {
         {planSubjectNames.length > 0 && (
           <p className="text-xs text-indigo-500 dark:text-indigo-400 mb-2">Subjects from today's plan shown first</p>
         )}
-        <div className="flex flex-wrap gap-2">
-          {allSubjectNames.map(name => {
-            const inf     = subjectInfo(name)
-            const isMiss  = inf.status === 'missed'
-            const isDone  = inf.status === 'completed'
-            const isNow   = inf.status === 'active'
-            const badge   = statusBadge[inf.status]
-            const disabled = hasStarted || isMiss
-
-            return (
-              <motion.button key={name}
-                whileHover={!disabled ? { scale: 1.05 } : {}}
-                whileTap={!disabled ? { scale: 0.95 } : {}}
-                onClick={() => !disabled && setSubject(name)}
-                disabled={disabled}
-                title={isMiss ? `Missed: ${inf.startTime}–${inf.endTime} has passed` : undefined}
-                className={`relative px-4 py-1.5 rounded-full text-sm font-semibold border transition ${
-                  subject === name
-                    ? 'bg-indigo-600 text-white border-indigo-600'
-                    : isMiss
-                      ? 'bg-red-50 dark:bg-red-900/20 text-red-400 dark:text-red-500 border-red-200 dark:border-red-800 cursor-not-allowed opacity-60'
-                      : isDone
-                        ? 'bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 border-gray-200 dark:border-gray-600 cursor-default opacity-70'
-                        : isNow
-                          ? 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 border-green-300 dark:border-green-700 hover:border-green-500'
-                          : 'bg-white dark:bg-gray-700 text-gray-600 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:border-indigo-400'
-                } disabled:cursor-not-allowed`}
-              >
-                {name}
-                {badge.label && inf.status !== 'extra' && (
-                  <span className={`ml-1.5 text-[9px] px-1.5 py-0.5 rounded-full font-bold ${badge.pill}`}>
-                    {badge.label}
-                  </span>
-                )}
-                {isMiss && (
-                  <span className="absolute -top-1.5 -right-1.5 w-3 h-3 bg-red-500 rounded-full border border-white dark:border-gray-800" />
-                )}
-              </motion.button>
-            )
-          })}
-        </div>
+        <SubjectPicker
+          names={allSubjectNames}
+          infoMap={infoMap}
+          subject={subject}
+          hasStarted={hasStarted}
+          onSelect={setSubject}
+        />
 
         {/* Selected subject info */}
         {subject && info.plannedMin > 0 && (

@@ -39,7 +39,7 @@ export default function Analytics() {
     try {
       await deleteSession(id)
       toast.success('Session deleted')
-      setSessions(sessions.filter(s => s._id !== id))
+      setSessions(prev => prev.filter(s => s._id !== id))
       const { data: a } = await getAnalytics(); setData(a)
     } catch { toast.error('Failed to delete') }
   }

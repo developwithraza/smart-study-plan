@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
+import { openCookieSettings } from '../utils/consent'
 
 const year = new Date().getFullYear()
 
@@ -76,6 +77,9 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <button type="button" onClick={openCookieSettings} className="text-xs text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition">Cookie settings</button>
+              </li>
                 {/* Visitor counter */}
             <div className="flex items-center gap-1.5 bg-indigo-50 dark:bg-indigo-900/30 border border-indigo-100 dark:border-indigo-800 rounded-full px-3 py-1">
               <span className="text-xs" aria-hidden="true">👁️</span>

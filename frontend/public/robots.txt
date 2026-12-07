@@ -1,4 +1,21 @@
+# robots.txt for https://razasmartstudy.in
+
+# Google AdSense crawler: allow everything so it can evaluate any page that may show ads
+User-agent: Mediapartners-Google
+Allow: /
+
+# All other crawlers
 User-agent: *
 Allow: /
+
+# Logged-in app screens: no public content (they redirect to /login)
+Disallow: /dashboard
+Disallow: /planner
+Disallow: /timer
+Disallow: /analytics
+Disallow: /settings
+
+# Build-time app shell, not a real page
+Disallow: /200.html
 
 Sitemap: https://razasmartstudy.in/sitemap.xml

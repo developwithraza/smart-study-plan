@@ -4,7 +4,7 @@ import SEO from '../components/SEO'
 
 const CONTACT_EMAIL = 'devlopwithr@gmail.com'
 const CONTACT_PHONE = '+91 6200820423'
-const EFFECTIVE_DATE = 'January 1, 2025'
+const EFFECTIVE_DATE = 'December 7, 2026'
 
 const sections = [
   {
@@ -56,13 +56,27 @@ const sections = [
     content: [
       'We use localStorage to store your authentication token and theme preference (dark/light mode).',
       'We use sessionStorage to track visitor count for analytics purposes.',
-      'We do not use third-party advertising cookies or tracking pixels.',
-      'You can clear your browser storage at any time; this will log you out of the app.',
+      'Third-party vendors, including Google, use cookies to serve ads on this website. See section 6 "Advertising" below for details and opt-out options.',
+      'You can clear your browser storage and cookies at any time; clearing storage will log you out of the app.',
+    ],
+  },
+  {
+    emoji: '📢',
+    title: '6. Advertising (Google AdSense)',
+    content: [
+      'We use Google AdSense, a third-party advertising service, to display ads on Smart Study. Advertising revenue helps us keep the platform free for students.',
+      'Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.',
+      'Google\'s use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the Internet.',
+      'When you first visit, a cookie banner asks whether you accept advertising cookies. If you choose "Reject non-essential", ads are still shown but are not personalised. You can change your choice at any time using the "Cookie settings" link in the site footer.',
+      'You may opt out of personalized advertising by visiting Google Ads Settings at https://www.google.com/settings/ads. You can also opt out of some third-party vendors\' use of cookies for personalized advertising by visiting https://www.aboutads.info/choices.',
+      'For more information on how Google uses data when you use our site, see https://policies.google.com/technologies/partner-sites.',
+      'Users in the European Economic Area, the UK and Switzerland will be asked for consent before personalized ads are shown, as required by applicable law.',
+      'We do not share your account details, study plans or session data with advertisers.',
     ],
   },
   {
     emoji: '👶',
-    title: '6. Children\'s Privacy',
+    title: '7. Children\'s Privacy',
     content: [
       'Smart Study is designed for students of all ages, including those under 18.',
       'We do not knowingly collect sensitive personal information from children under 13 without parental consent.',
@@ -71,16 +85,16 @@ const sections = [
   },
   {
     emoji: '🔗',
-    title: '7. Third-Party Services',
+    title: '8. Third-Party Services',
     content: [
       'Our platform may contain links to external websites (e.g., GitHub, social media). We are not responsible for their privacy practices.',
       'The Android APK is distributed via Expo EAS — subject to Expo\'s privacy policy.',
-      'We do not integrate third-party advertising networks.',
+      'Advertising is provided by Google AdSense (see section 6). Google\'s privacy policy is available at https://policies.google.com/privacy.',
     ],
   },
   {
     emoji: '✏️',
-    title: '8. Your Rights',
+    title: '9. Your Rights',
     content: [
       'Access: You can view all your study data, plans, and sessions from your dashboard.',
       'Update: You can update your profile information from the Settings page.',
@@ -90,7 +104,7 @@ const sections = [
   },
   {
     emoji: '🔄',
-    title: '9. Changes to This Policy',
+    title: '10. Changes to This Policy',
     content: [
       'We may update this Privacy Policy from time to time to reflect changes in our practices or legal requirements.',
       'We will notify registered users of significant changes via email or an in-app notification.',
@@ -141,7 +155,7 @@ export default function PrivacyPolicy() {
         {/* Contact */}
         <div className="bg-indigo-50 dark:bg-gray-800 rounded-2xl p-6 border border-indigo-100 dark:border-gray-700">
           <h2 className="text-xl font-bold text-gray-800 dark:text-white mb-3 flex items-center gap-2">
-            <span>📬</span> 10. Contact Us
+            <span>📬</span> 11. Contact Us
           </h2>
           <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">
             If you have any questions, concerns, or requests regarding this Privacy Policy, please reach out:

@@ -4,6 +4,7 @@ import toast from 'react-hot-toast'
 import { motion } from 'framer-motion'
 import { useAuth } from '../context/AuthContext'
 import { useTheme } from '../context/ThemeContext'
+import { usePlan } from '../context/PlanContext'
 import { updateProfile, generatePlan } from '../api/api'
 import SEO from '../components/SEO'
 
@@ -19,6 +20,7 @@ const HOURS_OPT   = Array.from({ length: 13 }, (_, i) => `${String(i + 6).padSta
 export default function Settings() {
   const { user, setUser } = useAuth()
   const { dark, toggle }  = useTheme()
+  const { setPlan }       = usePlan()
   const navigate          = useNavigate()
 
   const currentClass    = user?.class || '12'
@@ -87,7 +89,8 @@ export default function Settings() {
       setUser(data)
       toast.success('Profile updated!')
       if (confirm('Regenerate study plan with new settings?')) {
-        await generatePlan({ subjects: data.subjects, studyStartTime: data.studyStartTime, studyEndTime: data.studyEndTime })
+        const { data: newPlan } = await generatePlan({ subjects: data.subjects, studyStartTime: data.studyStartTime, studyEndTime: data.studyEndTime })
+        setPlan(newPlan)
         toast.success('New plan generated!')
         navigate('/planner')
       }

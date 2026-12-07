@@ -4,6 +4,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Consent Mode v2: must run BEFORE the AdSense script.
+       Default: granted, except EEA/UK/Switzerland where it is denied until the visitor chooses.
+       A saved choice from the cookie banner (localStorage "cookieConsent") is applied immediately. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted'
+    });
+    gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+      wait_for_update: 500,
+      region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU',
+               'MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
+    });
+    try {
+      var c = JSON.parse(localStorage.getItem('cookieConsent'));
+      if (c) {
+        var v = c.ads ? 'granted' : 'denied';
+        gtag('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+        if (!c.ads) { (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1; }
+      }
+    } catch (e) { }
+  </script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4603213852394542"
     crossorigin="anonymous">
     </script>
@@ -11,10 +35,10 @@
   <title>Smart Study – Free Study Planner for JEE, NEET & Board Exams</title>
 
   <meta name="description"
-    content="Smart Study is a free personalized study planner for Bihar Board, JEE, NEET & UPSC. Generate weekly plans, track progress, and ace your exams." />
+    content="Smart Study is a free study planner for Bihar Board, CBSE, JEE, NEET &amp; UPSC students. Generate weekly study plans, track focused study sessions, and read free study guides." />
 
   <meta name="keywords"
-    content="Smart Study, AI study planner, AI learning platform, online study planner, quiz platform, exam preparation, study notes, AI notes generator, MCQ practice, study schedule, student learning app, Bihar Board, CBSE, Class 10, Class 11, Class 12" />
+    content="Smart Study, study planner, study timetable, Pomodoro timer, exam preparation, study guides, Bihar Board, CBSE, JEE, NEET, UPSC, Class 10, Class 12" />
 
   <meta name="author" content="Amir Ansari" />
 
@@ -23,18 +47,18 @@
   <!-- canonical is set per-page via react-helmet-async SEO component -->
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Smart Study – AI Study Planner, Notes & Quiz Platform" />
+  <meta property="og:title" content="Smart Study – Free Study Planner for Board, JEE, NEET &amp; UPSC" />
   <meta property="og:description"
-    content="Create AI-powered study plans, generate notes, practice quizzes, and track your learning progress with Smart Study." />
+    content="Generate a personalised weekly study plan, track focused study sessions with a timer, and read free study guides." />
   <meta property="og:url" content="https://razasmartstudy.in/" />
   <meta property="og:site_name" content="Smart Study" />
-  <meta property="og:image" content="https://razasmartstudy.in/og-image.png" />
+  <meta property="og:image" content="https://razasmartstudy.in/logo.png" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Smart Study – AI Study Planner" />
+  <meta name="twitter:title" content="Smart Study – Free Study Planner" />
   <meta name="twitter:description"
-    content="AI-powered study planner, notes, quizzes, and exam preparation platform for students." />
-  <meta name="twitter:image" content="https://razasmartstudy.in/og-image.png" />
+    content="Free weekly study planner, focus timer, progress analytics and study guides for students." />
+  <meta name="twitter:image" content="https://razasmartstudy.in/logo.png" />
 
 
   <!-- Theme -->
@@ -45,7 +69,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="StudyPlan" />
+  <meta name="apple-mobile-web-app-title" content="Smart Study" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="/fac.png" />
@@ -69,7 +93,7 @@
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "StudyPlan",
+      "name": "Smart Study",
       "description": "Smart study planner for Bihar Board Class 10, 11 and 12 students. Auto-generates weekly plans, tracks study sessions with a timer, and shows analytics.",
       "url": "https://razasmartstudy.in/",
       "applicationCategory": "EducationApplication",
@@ -94,7 +118,7 @@
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root"><!--app-html--></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

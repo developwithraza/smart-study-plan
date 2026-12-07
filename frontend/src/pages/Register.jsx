@@ -151,6 +151,7 @@ export default function Register() {
         title="Register – Create Study Profile"
         description="Create your free study profile. Select your board, class, stream and subjects to get a personalized plan."
         keywords="register, study profile, Bihar Board, CBSE, JEE, NEET, UPSC, study planner"
+        noindex
       />
       <motion.div
         initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }}

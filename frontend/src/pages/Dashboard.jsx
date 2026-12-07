@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -58,8 +58,16 @@ export default function Dashboard() {
   }
 
   const daysLeft       = user?.targetDate ? Math.max(0, Math.ceil((new Date(user.targetDate) - new Date()) / 86400000)) : null
-  const completedSlots = plan?.slots.filter(s => s.completed && !s.isBreak).length || 0
-  const totalSlots     = plan?.slots.filter(s => !s.isBreak).length || 0
+  // Dashboard re-renders on every PlanContext tick; only recount when the plan itself changes
+  const { completedSlots, totalSlots } = useMemo(() => {
+    let done = 0, total = 0
+    for (const s of plan?.slots || []) {
+      if (s.isBreak) continue
+      total++
+      if (s.completed) done++
+    }
+    return { completedSlots: done, totalSlots: total }
+  }, [plan])
   const progress       = totalSlots > 0 ? Math.round(completedSlots / totalSlots * 100) : 0
   const todayName      = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()]
 

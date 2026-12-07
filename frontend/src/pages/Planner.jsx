@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
 import { motion, AnimatePresence } from 'framer-motion'
-import { getActivePlan, generatePlan, toggleSlot } from '../api/api'
+import { generatePlan, toggleSlot } from '../api/api'
 import { useAuth } from '../context/AuthContext'
+import { usePlan } from '../context/PlanContext'
 import SubjectBadge from '../components/SubjectBadge'
 import SEO from '../components/SEO'
 
@@ -12,8 +13,8 @@ const PRIORITIES = ['High', 'Medium', 'Low']
 
 export default function Planner() {
   const { user } = useAuth()
-  const [plan, setPlan]         = useState(null)
-  const [loading, setLoad]      = useState(true)
+  // Shared with Navbar/Dashboard/Timer: no duplicate fetch, and edits here update them too
+  const { plan, setPlan, loading } = usePlan()
   const [genLoad, setGenLoad]   = useState(false)
   const [showModal, setModal]   = useState(false)
   const [activeDay, setDay]     = useState(DAYS[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1])
@@ -27,12 +28,21 @@ export default function Planner() {
   const [selected, setSelected] = useState(() => allSubjects.map(s => s.name))
   const [hours, setHours]       = useState(user?.studyHoursPerDay || 6)
 
-  useEffect(() => {
-    getActivePlan()
-      .then(({ data }) => setPlan(data))
-      .catch(() => {})
-      .finally(() => setLoad(false))
-  }, [])
+  // Per-day slot lists + done counts, computed in one pass when the plan changes
+  const byDay = useMemo(() => {
+    const map = Object.fromEntries(DAYS.map(d => [d, { all: [], study: [], done: 0, minutes: 0 }]))
+    for (const s of plan?.slots || []) {
+      const d = map[s.day]
+      if (!d) continue
+      d.all.push(s)
+      if (!s.isBreak) {
+        d.study.push(s)
+        d.minutes += s.duration
+        if (s.completed) d.done++
+      }
+    }
+    return map
+  }, [plan])
 
   const handleToggle = async (slotId) => {
     if (!plan) return
@@ -76,9 +86,9 @@ export default function Planner() {
     </div>
   )
 
-  const daySlots   = plan?.slots.filter(s => s.day === activeDay) || []
-  const studySlots = daySlots.filter(s => !s.isBreak)
-  const completed  = studySlots.filter(s => s.completed).length
+  const daySlots   = byDay[activeDay].all
+  const studySlots = byDay[activeDay].study
+  const completed  = byDay[activeDay].done
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
@@ -176,8 +186,8 @@ export default function Planner() {
             className="flex gap-2 overflow-x-auto pb-2 mb-6"
           >
             {DAYS.map((day, i) => {
-              const slots = plan.slots.filter(s => s.day === day && !s.isBreak)
-              const done  = slots.filter(s => s.completed).length
+              const slots = byDay[day].study
+              const done  = byDay[day].done
               const isWknd = WEEKEND.includes(day)
               return (
                 <motion.button key={day}
@@ -211,7 +221,7 @@ export default function Planner() {
                 <div>
                   <h2 className="font-bold text-gray-800 dark:text-white">{activeDay} {WEEKEND.includes(activeDay) ? '🏖️ Weekend Boost' : ''}</h2>
                   <p className="text-xs text-gray-500 dark:text-gray-400">
-                    {completed}/{studySlots.length} slots · {daySlots.filter(s=>!s.isBreak).reduce((a,s)=>a+s.duration,0)} min
+                    {completed}/{studySlots.length} slots · {byDay[activeDay].minutes} min
                   </p>
                 </div>
                 <div className="w-16 h-16 relative flex-shrink-0">

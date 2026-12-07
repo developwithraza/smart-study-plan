@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useState, useCallback, useMemo } from 'react'
 
 const ThemeContext = createContext()
 
@@ -23,8 +23,8 @@ function getInitialDark() {
   }
 }
 
-// Apply theme before first render
-applyTheme(getInitialDark())
+// Apply theme before first render (skipped during build-time prerendering in Node)
+if (typeof document !== 'undefined') applyTheme(getInitialDark())
 
 export function ThemeProvider({ children }) {
   const [dark, setDark] = useState(getInitialDark)
@@ -36,10 +36,11 @@ export function ThemeProvider({ children }) {
     } catch {}
   }, [dark])
 
-  const toggle = () => setDark(d => !d)
+  const toggle = useCallback(() => setDark(d => !d), [])
+  const value  = useMemo(() => ({ dark, toggle }), [dark, toggle])
 
   return (
-    <ThemeContext.Provider value={{ dark, toggle }}>
+    <ThemeContext.Provider value={value}>
       {children}
     </ThemeContext.Provider>
   )

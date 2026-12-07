@@ -6,6 +6,8 @@ import LandingNavbar from '../components/LandingNavbar'
 import SEO from '../components/SEO'
 import { submitContact, submitSuggestion } from '../api/api'
 import { useTheme } from '../context/ThemeContext'
+import { guides } from '../data/guides'
+import { openCookieSettings } from '../utils/consent'
 
 const APK_URL = 'https://expo.dev/artifacts/eas/ZNGh1UJ1cv9N-poFNCdFZJNuTw5bvL8GdNKhHA_MlvA.apk'
 
@@ -124,9 +126,9 @@ const categories = [
 
 // ── 5. Why Choose ────────────────────────────────────────────────────────────
 const whyChoose = [
-  { icon: '🎮', title: 'Interactive Learning', desc: 'Gamified progress, badges and streaks make studying engaging and fun.' },
-  { icon: '📱', title: 'Mobile Friendly', desc: 'Full-featured Android app. Study anywhere, anytime — even offline.' },
-  { icon: '🔒', title: 'Secure & Private', desc: 'Your data is encrypted and never shared. Your study journey stays yours.' },
+  { icon: '🔔', title: 'Missed-Session Alerts', desc: 'See at a glance which subjects you missed today and catch up before the day ends.' },
+  { icon: '📱', title: 'Mobile Friendly', desc: 'Works in any mobile browser, plus an Android app with the same planner, timer and analytics.' },
+  { icon: '🔒', title: 'Secure & Private', desc: 'Passwords are hashed, all traffic uses HTTPS, and we never sell your study data.' },
   { icon: '⚡', title: 'Instant Plans', desc: 'Generate a complete 7-day study plan in seconds based on your schedule.' },
 ]
 
@@ -136,13 +138,6 @@ const steps = [
   { step: '02', icon: '⏰', title: 'Set Your Hours', desc: 'Choose how many hours you want to study every day.' },
   { step: '03', icon: '📚', title: 'Learn', desc: 'Follow your personalized plan and complete daily sessions.' },
   { step: '04', icon: '📈', title: 'Track Progress', desc: 'Review analytics and improve your weak areas.' },
-]
-
-// ── 7. Stats ─────────────────────────────────────────────────────────────────
-const stats = [
-  { icon: '👨‍🎓', value: '100+', label: 'Students' },
-  { icon: '✅', value: '500+', label: 'Total Sessions Done' },
-  { icon: '📅', value: '300+', label: 'Total Plans Created' },
 ]
 
 // ── About / Project ──────────────────────────────────────────────────────────
@@ -279,7 +274,7 @@ const howToUseSteps = [
   {
     step: '03',
     title: 'Generate Your Personalized Plan',
-    desc: 'Head to the Planner section and click "Generate Plan". The system instantly creates a week-by-week study timetable, distributing subjects based on their weightage, your weak areas, and the time remaining before your exam.',
+    desc: 'Head to the Planner section and click "Generate Plan". The system instantly creates a week-by-week study timetable, giving more daily time to subjects you mark as High priority and adding a short break after every 50 minutes of study.',
   },
   {
     step: '04',
@@ -294,7 +289,7 @@ const howToUseSteps = [
   {
     step: '06',
     title: 'Download the Mobile App',
-    desc: 'For studying on the go, download our Android app using the "Download App" button. The mobile app has all the same features — planner, timer, analytics — and works offline so you can study even without internet.',
+    desc: 'For studying on the go, download our Android app using the "Download App" button. The mobile app has the same planner, timer and analytics as the website.',
   },
 ]
 
@@ -319,26 +314,6 @@ function HowToUse() {
     </Section>
   )
 }
-
-// ── User Avatar Placeholder ───────────────────────────────────────────────────
-function UserAvatar({ name }) {
-  const initials = name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase()
-  const palette = ['bg-indigo-500', 'bg-purple-500', 'bg-green-500', 'bg-pink-500', 'bg-orange-500']
-  const color = palette[name.charCodeAt(0) % palette.length]
-  return (
-    <div className={`w-10 h-10 rounded-full ${color} flex items-center justify-center text-white font-bold text-sm flex-shrink-0`}>
-      {initials}
-    </div>
-  )
-}
-
-// ── 8. Testimonials ──────────────────────────────────────────────────────────
-const testimonials = [
-  { name: 'Rahul Kumar', class: 'Class 12 – Bihar Board', text: 'Smart Study helped me score 92% in boards! The planner kept me consistent every single day.' },
-  { name: 'Priya Singh', class: 'NEET Aspirant', text: 'The subject-wise tracking showed me exactly where I was weak. Cleared NEET in first attempt!' },
-  { name: 'Amit Sharma', class: 'JEE Aspirant', text: 'Best free study planner I have used. The timer feature is a game changer for focus sessions.' },
-  { name: 'Neha Gupta', class: 'Class 10 – Bihar Board', text: 'I used to waste hours. Now I follow my plan and finish everything on time. Highly recommend!' },
-]
 
 // ── 9. FAQ ───────────────────────────────────────────────────────────────────
 const faqs = [
@@ -477,7 +452,7 @@ function SuggestionForm() {
   )
 }
 const whatsappIocns=<svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100" viewBox="0 0 48 48">
-<path fill="#fff" d="M4.868,43.303l2.694-9.835C5.9,30.59,5.026,27.324,5.027,23.979C5.032,13.514,13.548,5,24.014,5c5.079,0.002,9.845,1.979,13.43,5.566c3.584,3.588,5.558,8.356,5.556,13.428c-0.004,10.465-8.522,18.98-18.986,18.98c-0.001,0,0,0,0,0h-0.008c-3.177-0.001-6.3-0.798-9.073-2.311L4.868,43.303z"></path><path fill="#fff" d="M4.868,43.803c-0.132,0-0.26-0.052-0.355-0.148c-0.125-0.127-0.174-0.312-0.127-0.483l2.639-9.636c-1.636-2.906-2.499-6.206-2.497-9.556C4.532,13.238,13.273,4.5,24.014,4.5c5.21,0.002,10.105,2.031,13.784,5.713c3.679,3.683,5.704,8.577,5.702,13.781c-0.004,10.741-8.746,19.48-19.486,19.48c-3.189-0.001-6.344-0.788-9.144-2.277l-9.875,2.589C4.953,43.798,4.911,43.803,4.868,43.803z"></path><path fill="#cfd8dc" d="M24.014,5c5.079,0.002,9.845,1.979,13.43,5.566c3.584,3.588,5.558,8.356,5.556,13.428c-0.004,10.465-8.522,18.98-18.986,18.98h-0.008c-3.177-0.001-6.3-0.798-9.073-2.311L4.868,43.303l2.694-9.835C5.9,30.59,5.026,27.324,5.027,23.979C5.032,13.514,13.548,5,24.014,5 M24.014,42.974C24.014,42.974,24.014,42.974,24.014,42.974C24.014,42.974,24.014,42.974,24.014,42.974 M24.014,42.974C24.014,42.974,24.014,42.974,24.014,42.974C24.014,42.974,24.014,42.974,24.014,42.974 M24.014,4C24.014,4,24.014,4,24.014,4C12.998,4,4.032,12.962,4.027,23.979c-0.001,3.367,0.849,6.685,2.461,9.622l-2.585,9.439c-0.094,0.345,0.002,0.713,0.254,0.967c0.19,0.192,0.447,0.297,0.711,0.297c0.085,0,0.17-0.011,0.254-0.033l9.687-2.54c2.828,1.468,5.998,2.243,9.197,2.244c11.024,0,19.99-8.963,19.995-19.98c0.002-5.339-2.075-10.359-5.848-14.135C34.378,6.083,29.357,4.002,24.014,4L24.014,4z"></path><path fill="#40c351" d="M35.176,12.832c-2.98-2.982-6.941-4.625-11.157-4.626c-8.704,0-15.783,7.076-15.787,15.774c-0.001,2.981,0.833,5.883,2.413,8.396l0.376,0.597l-1.595,5.821l5.973-1.566l0.577,0.342c2.422,1.438,5.2,2.198,8.032,2.199h0.006c8.698,0,15.777-7.077,15.78-15.776C39.795,19.778,38.156,15.814,35.176,12.832z"></path><path fill="#fff" fill-rule="evenodd" d="M19.268,16.045c-0.355-0.79-0.729-0.806-1.068-0.82c-0.277-0.012-0.593-0.011-0.909-0.011c-0.316,0-0.83,0.119-1.265,0.594c-0.435,0.475-1.661,1.622-1.661,3.956c0,2.334,1.7,4.59,1.937,4.906c0.237,0.316,3.282,5.259,8.104,7.161c4.007,1.58,4.823,1.266,5.693,1.187c0.87-0.079,2.807-1.147,3.202-2.255c0.395-1.108,0.395-2.057,0.277-2.255c-0.119-0.198-0.435-0.316-0.909-0.554s-2.807-1.385-3.242-1.543c-0.435-0.158-0.751-0.237-1.068,0.238c-0.316,0.474-1.225,1.543-1.502,1.859c-0.277,0.317-0.554,0.357-1.028,0.119c-0.474-0.238-2.002-0.738-3.815-2.354c-1.41-1.257-2.362-2.81-2.639-3.285c-0.277-0.474-0.03-0.731,0.208-0.968c0.213-0.213,0.474-0.554,0.712-0.831c0.237-0.277,0.316-0.475,0.474-0.791c0.158-0.317,0.079-0.594-0.04-0.831C20.612,19.329,19.69,16.983,19.268,16.045z" clip-rule="evenodd"></path>
+<path fill="#fff" d="M4.868,43.303l2.694-9.835C5.9,30.59,5.026,27.324,5.027,23.979C5.032,13.514,13.548,5,24.014,5c5.079,0.002,9.845,1.979,13.43,5.566c3.584,3.588,5.558,8.356,5.556,13.428c-0.004,10.465-8.522,18.98-18.986,18.98c-0.001,0,0,0,0,0h-0.008c-3.177-0.001-6.3-0.798-9.073-2.311L4.868,43.303z"></path><path fill="#fff" d="M4.868,43.803c-0.132,0-0.26-0.052-0.355-0.148c-0.125-0.127-0.174-0.312-0.127-0.483l2.639-9.636c-1.636-2.906-2.499-6.206-2.497-9.556C4.532,13.238,13.273,4.5,24.014,4.5c5.21,0.002,10.105,2.031,13.784,5.713c3.679,3.683,5.704,8.577,5.702,13.781c-0.004,10.741-8.746,19.48-19.486,19.48c-3.189-0.001-6.344-0.788-9.144-2.277l-9.875,2.589C4.953,43.798,4.911,43.803,4.868,43.803z"></path><path fill="#cfd8dc" d="M24.014,5c5.079,0.002,9.845,1.979,13.43,5.566c3.584,3.588,5.558,8.356,5.556,13.428c-0.004,10.465-8.522,18.98-18.986,18.98h-0.008c-3.177-0.001-6.3-0.798-9.073-2.311L4.868,43.303l2.694-9.835C5.9,30.59,5.026,27.324,5.027,23.979C5.032,13.514,13.548,5,24.014,5 M24.014,42.974C24.014,42.974,24.014,42.974,24.014,42.974C24.014,42.974,24.014,42.974,24.014,42.974 M24.014,42.974C24.014,42.974,24.014,42.974,24.014,42.974C24.014,42.974,24.014,42.974,24.014,42.974 M24.014,4C24.014,4,24.014,4,24.014,4C12.998,4,4.032,12.962,4.027,23.979c-0.001,3.367,0.849,6.685,2.461,9.622l-2.585,9.439c-0.094,0.345,0.002,0.713,0.254,0.967c0.19,0.192,0.447,0.297,0.711,0.297c0.085,0,0.17-0.011,0.254-0.033l9.687-2.54c2.828,1.468,5.998,2.243,9.197,2.244c11.024,0,19.99-8.963,19.995-19.98c0.002-5.339-2.075-10.359-5.848-14.135C34.378,6.083,29.357,4.002,24.014,4L24.014,4z"></path><path fill="#40c351" d="M35.176,12.832c-2.98-2.982-6.941-4.625-11.157-4.626c-8.704,0-15.783,7.076-15.787,15.774c-0.001,2.981,0.833,5.883,2.413,8.396l0.376,0.597l-1.595,5.821l5.973-1.566l0.577,0.342c2.422,1.438,5.2,2.198,8.032,2.199h0.006c8.698,0,15.777-7.077,15.78-15.776C39.795,19.778,38.156,15.814,35.176,12.832z"></path><path fill="#fff" fillRule="evenodd" d="M19.268,16.045c-0.355-0.79-0.729-0.806-1.068-0.82c-0.277-0.012-0.593-0.011-0.909-0.011c-0.316,0-0.83,0.119-1.265,0.594c-0.435,0.475-1.661,1.622-1.661,3.956c0,2.334,1.7,4.59,1.937,4.906c0.237,0.316,3.282,5.259,8.104,7.161c4.007,1.58,4.823,1.266,5.693,1.187c0.87-0.079,2.807-1.147,3.202-2.255c0.395-1.108,0.395-2.057,0.277-2.255c-0.119-0.198-0.435-0.316-0.909-0.554s-2.807-1.385-3.242-1.543c-0.435-0.158-0.751-0.237-1.068,0.238c-0.316,0.474-1.225,1.543-1.502,1.859c-0.277,0.317-0.554,0.357-1.028,0.119c-0.474-0.238-2.002-0.738-3.815-2.354c-1.41-1.257-2.362-2.81-2.639-3.285c-0.277-0.474-0.03-0.731,0.208-0.968c0.213-0.213,0.474-0.554,0.712-0.831c0.237-0.277,0.316-0.475,0.474-0.791c0.158-0.317,0.079-0.594-0.04-0.831C20.612,19.329,19.69,16.983,19.268,16.045z" clipRule="evenodd"></path>
 </svg>
 // ── Landing Footer ───────────────────────────────────────────────────────────
 function LandingFooter() {
@@ -503,7 +478,7 @@ function LandingFooter() {
             <ul className="space-y-1 text-sm">
               <li><a href="#features" className="hover:text-indigo-400 transition">Features</a></li>
               <li><a href="#why" className="hover:text-indigo-400 transition">Why Smart Study</a></li>
-              <li><a href="#stats" className="hover:text-indigo-400 transition">Our Stats</a></li>
+              <li><Link to="/guides" className="hover:text-indigo-400 transition">Study Guides</Link></li>
             </ul>
           </div>
 
@@ -514,6 +489,8 @@ function LandingFooter() {
               <li><a href="/privacy-policy" className="hover:text-indigo-400 transition">Privacy Policy</a></li>
               <li><a href="/terms-and-conditions" className="hover:text-indigo-400 transition">Terms & Conditions</a></li>
               <li><a href="/contact" className="hover:text-indigo-400 transition">Contact us</a></li>
+              <li><a href="/sitemap" className="hover:text-indigo-400 transition">Sitemap</a></li>
+              <li><button type="button" onClick={openCookieSettings} className="hover:text-indigo-400 transition">Cookie settings</button></li>
             </ul>
           </div>
 
@@ -545,6 +522,29 @@ function LandingFooter() {
         </div>
       </div>
     </footer>
+  )
+}
+
+// ── Study Guides teaser ──────────────────────────────────────────────────────
+function StudyGuidesSection() {
+  return (
+    <Section id="guides">
+      <SectionTitle emoji="📚" title="Free Study Guides" sub="Practical, exam-focused advice to help you plan better and study smarter." />
+      <div className="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {guides.map(g => (
+          <Link key={g.slug} to={`/guides/${g.slug}`}
+            className="block bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700 hover:border-indigo-400 hover:shadow-md transition">
+            <span className="text-xs font-semibold text-indigo-500 dark:text-indigo-400 uppercase tracking-wide">{g.category}</span>
+            <h3 className="font-bold text-gray-800 dark:text-white mt-2 mb-2">{g.title}</h3>
+            <p className="text-gray-500 dark:text-gray-400 text-sm">{g.description}</p>
+            <span className="inline-block mt-3 text-sm font-semibold text-indigo-600 dark:text-indigo-400">Read guide →</span>
+          </Link>
+        ))}
+      </div>
+      <div className="text-center mt-8">
+        <Link to="/guides" className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">View all study guides →</Link>
+      </div>
+    </Section>
   )
 }
 
@@ -649,40 +649,8 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* 7. Stats */}
-      <Section id="stats" className="bg-indigo-600 dark:bg-indigo-800">
-        <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true }}
-          className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
-          {stats.map(s => (
-            <motion.div key={s.label} variants={fadeUp}>
-              <span className="text-5xl">{s.icon}</span>
-              <p className="text-4xl font-extrabold text-white mt-3">{s.value}</p>
-              <p className="text-indigo-200 mt-1 font-medium">{s.label}</p>
-            </motion.div>
-          ))}
-        </motion.div>
-      </Section>
-
-      {/* 8. Testimonials */}
-      <Section id="testimonials">
-        <SectionTitle emoji="💬" title="Student Testimonials" sub="Real students, real results." />
-        <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true }}
-          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {testimonials.map(t => (
-            <motion.div key={t.name} variants={fadeUp}
-              className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
-              <p className="text-gray-600 dark:text-gray-300 text-sm italic mb-4">"{t.text}"</p>
-              <div className="flex items-center gap-3">
-                <UserAvatar name={t.name} />
-                <div>
-                  <p className="font-bold text-gray-800 dark:text-white text-sm">{t.name}</p>
-                  <p className="text-xs text-indigo-500 dark:text-indigo-400">{t.class}</p>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </Section>
+      {/* Study guides (original content) */}
+      <StudyGuidesSection />
 
       {/* 9. FAQ */}
       <FAQ />

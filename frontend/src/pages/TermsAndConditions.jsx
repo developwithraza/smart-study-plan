@@ -93,6 +93,7 @@ const sections = [
       'Our platform may contain links to external websites such as GitHub, social media, or Expo.',
       'We are not responsible for the content, privacy practices, or availability of third-party websites.',
       'Accessing third-party links is at your own risk.',
+      'Smart Study displays advertisements served by Google AdSense. Ads are provided by third parties and do not imply our endorsement of the advertised products or services. See our Privacy Policy for how advertising cookies are used.',
     ],
   },
   {

@@ -4,11 +4,13 @@ import { useTheme } from '../context/ThemeContext'
 
 const APK_URL = 'https://expo.dev/artifacts/eas/ZNGh1UJ1cv9N-poFNCdFZJNuTw5bvL8GdNKhHA_MlvA.apk'
 
+// Absolute paths so these links also work from /guides, /privacy-policy, etc.
 const navLinks = [
-  { label: 'About',    href: '#about'      },
-  { label: 'Features', href: '#features'   },
-  { label: 'How to Use', href: '#how-to-use' },
-  { label: 'Courses',  href: '#courses'    },
+  { label: 'About',        href: '/#about'      },
+  { label: 'Features',     href: '/#features'   },
+  { label: 'How to Use',   href: '/#how-to-use' },
+  { label: 'Study Guides', href: '/guides'      },
+  { label: 'Contact',      href: '/contact'     },
 ]
 
 export default function LandingNavbar() {
